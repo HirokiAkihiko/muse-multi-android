@@ -24,8 +24,6 @@ import androidx.webkit.ProxyConfig;
 import androidx.webkit.ProxyController;
 import androidx.webkit.WebViewFeature;
 import androidx.webkit.WebViewCompat;
-import androidx.webkit.Profile;
-import androidx.webkit.ProfileStore;
 
 import org.json.JSONArray;
 
@@ -110,9 +108,6 @@ public class MainActivity extends Activity {
             .setMessage("Sesi login akun ini dihapus dari aplikasi.")
             .setPositiveButton("Hapus", (d, w) -> {
                 accounts.remove(name); saveAccounts();
-                if (WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) {
-                    try { ProfileStore.getInstance().deleteProfile(profileName(name)); } catch (Exception ignored) {}
-                }
                 renderTabs();
                 if (!accounts.isEmpty()) open(accounts.get(0)); else container.removeAllViews();
             }).setNegativeButton("Batal", null).show();
@@ -126,10 +121,7 @@ public class MainActivity extends Activity {
         WebView web = new WebView(this);
         if (WebViewFeature.isFeatureSupported(WebViewFeature.MULTI_PROFILE)) {
             try {
-                ProfileStore store = ProfileStore.getInstance();
-                Profile profile = store.getProfile(profileName(name));
-                if (profile == null) profile = store.getOrCreateProfile(profileName(name));
-                WebViewCompat.setProfile(web, profile.getName());
+                WebViewCompat.setProfile(web, profileName(name));
             } catch (Exception ignored) {}
         }
         WebSettings s = web.getSettings();
