@@ -46,13 +46,19 @@ public class MainActivity extends Activity {
         root.setOrientation(LinearLayout.VERTICAL);
         LinearLayout bar = new LinearLayout(this);
         bar.setOrientation(LinearLayout.HORIZONTAL);
-        bar.setBackgroundColor(Color.rgb(24, 24, 32));
+        bar.setBackgroundColor(Color.rgb(250, 249, 245));
         HorizontalScrollView scroll = new HorizontalScrollView(this);
         tabs = new LinearLayout(this);
         tabs.setOrientation(LinearLayout.HORIZONTAL);
         scroll.addView(tabs);
+        TextView title = new TextView(this);
+        title.setText("Muse");
+        title.setTextSize(20);
+        title.setTextColor(Color.rgb(61, 57, 41));
+        title.setPadding(36, 24, 12, 24);
+        bar.addView(title);
         bar.addView(scroll, new LinearLayout.LayoutParams(0, -2, 1));
-        Button add = btn("+ Akun"); add.setOnClickListener(v -> addAccount());
+        Button add = btn("+"); add.setOnClickListener(v -> addAccount());
         Button vpn = btn("VPN"); vpn.setOnClickListener(v -> vpnDialog());
         bar.addView(add); bar.addView(vpn);
         root.addView(bar);
@@ -65,7 +71,7 @@ public class MainActivity extends Activity {
     }
 
     private Button btn(String t) {
-        Button b = new Button(this); b.setText(t); b.setTextColor(Color.WHITE);
+        Button b = new Button(this); b.setText(t); b.setTextColor(Color.rgb(61, 57, 41));
         b.setBackgroundColor(Color.TRANSPARENT); return b;
     }
 
@@ -84,7 +90,7 @@ public class MainActivity extends Activity {
         tabs.removeAllViews();
         for (String name : accounts) {
             Button b = btn(name);
-            if (name.equals(active)) b.setBackgroundColor(Color.rgb(70, 70, 160));
+            if (name.equals(active)) { b.setBackgroundColor(Color.rgb(217, 119, 87)); b.setTextColor(Color.rgb(61, 57, 41)); }
             b.setOnClickListener(v -> open(name));
             b.setOnLongClickListener(v -> { removeAccount(name); return true; });
             tabs.addView(b);
